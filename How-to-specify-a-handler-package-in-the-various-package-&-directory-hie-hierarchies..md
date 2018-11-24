@@ -6,12 +6,61 @@ pi@raspberrypi:~/mh-z19 $ sudo python -m pondslider --sensor_handlers mh_z19
 {'co2': 653}
 ```
 
-## Specify a handler on the module search path of the Python
-The handler package which is on the module search path can be specified also just simply by name.  
-The module search path is as follows:
+## Specify a handler on the python search path
+The handler package on the python search path can be specified also just simply by name.  
+The python search path is listed as follows:
 - The current working directoly
 - The path set on the environment variable ***PYTHONPATH***
 - The path set on the commandline option ***--imppaths*** of ***pondslider***, which is set to module search pass internally in the pondslider module by sys.path.append(), will be discribed ***later***. 
 
+The sub-package whose root package is on the python search path, can be specified by dot-separate notation like a ***handlers.value.saver.save2strage***.
+
+For example, in case you cloned the [handlers](https://github.com/UedaTakeyuki/handlers) example handlers, folder structure should be as follows:
+
+```bash
+├── handlers
+│   ├── __init__.py
+│   ├── README.md
+│   ├── sensor
+│   │   ├── htu21d
+│   │   │   └── __init__.py
+│   │   ├── __init__.py
+│   │   └── mh-z19
+│   │       ├── __init__.py
+│   │       ├── mh_z19.py
+│   │       └── setup.sh
+│   └── value
+│       ├── __init__.py
+│       ├── saver
+│       │   ├── __init__.py
+│       │   └── save2strage
+│       │       ├── __init__.py
+│       │       ├── save2strage.ini
+│       │       └── save2strage.py
+│       └── sender
+│           ├── __init__.py
+│           ├── send2m2x
+│           │   ├── config.toml
+│           │   ├── __init__.py
+│           │   ├── README.md
+│           │   ├── send2m2x.ini
+│           │   ├── send2m2x.py
+│           │   └── setup.sh
+│           └── send2monitor
+│               ├── __init__.py
+│               ├── README.md
+│               ├── send2monitor.ini
+│               └── send2monitor.py
+```
+
+The folder ***handlers*** is on the current directory. So, you can specify sub-package ***/handlers/value/saver/save2strage*** by dot-separate notation as follows:
+
+```bash:
+pi@raspberrypi:~/mh-z19 $ sudo python -m pondslider --sensor_handlers mh_z19 --value_handlers handlers.value.saver.save2strage
+{'co2': 504}
+81 start saving...
+90 214,2018-11-24T12:48:38.263953,504
+93 end saving...
+```
 
 ## Specify a handler which is NOT under the module search path of the Python
