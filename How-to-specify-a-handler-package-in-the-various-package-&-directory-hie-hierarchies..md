@@ -64,3 +64,21 @@ pi@raspberrypi:~/mh-z19 $ sudo python -m pondslider --sensor_handlers mh_z19 --v
 ```
 
 ## Specify a handler which is NOT under the module search path of the Python
+
+In case a module you would like to use is NOT under the module search path, you have to add the path to python search path. There are 2 way to do it as follows:
+
+### symbolic link
+Make symbolic link of the module to the current working directory.
+
+### option --imppaths
+Add the path of module to the commandline option ***--imppaths*** of ***pondslider*** as follows:
+
+```bash
+pi@raspberrypi:~/mh-z19 $ sudo python -m pondslider --sensor_handlers mh_z19 --value_handlers save2strage --imppaths handlers/value/saver
+{'co2': 634}
+81 start saving...
+90 216,2018-11-24T13:50:51.620844,634
+93 end saving...
+``` 
+
+Internally, the path set to --imppaths is added module search pass by pondslider with sys.path.append() before module loaded. 
